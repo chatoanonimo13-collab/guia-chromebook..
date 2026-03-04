@@ -1,0 +1,64 @@
+// 1. Variables de Estado: Controlan en qué punto de la guía estamos
+let pasoActual = 1;
+const totalPasos = 3; // Cambia este número si agregas más pasos en el HTML
+
+// 2. Función Principal para actualizar la interfaz
+function actualizarGuia() {
+    // Escondemos todos los pasos primero
+    const todosLosPasos = document.querySelectorAll('.step');
+    todosLosPasos.forEach(paso => paso.classList.remove('active'));
+
+    // Mostramos solo el paso en el que estamos
+    const pasoVisible = document.getElementById('paso' + pasoActual);
+    if (pasoVisible) {
+        pasoVisible.classList.add('active');
+    }
+
+    // 3. Actualizar la Barra de Progreso (Cálculo matemático)
+    // Usamos una regla de tres simple: (actual / total) * 100
+    const porcentaje = (pasoActual / totalPasos) * 100;
+    document.getElementById('progress-bar').style.width = porcentaje + "%";
+
+    // 4. Control de Botones (Lógica de Error)
+    // Si estamos en el paso 1, el botón "Atrás" debería estar oculto o gris
+    const btnAtras = document.getElementById('btnBack');
+    if (pasoActual === 1) {
+        btnAtras.style.display = 'none';
+    } else {
+        btnAtras.style.display = 'inline-block';
+    }
+
+    // Cambiar el texto del botón "Siguiente" al llegar al final
+    const btnSiguiente = document.getElementById('btnNext');
+    if (pasoActual === totalPasos) {
+        btnSiguiente.innerText = "Finalizar Tutorial";
+        btnSiguiente.style.backgroundColor = "#34a853"; // Verde Google para el final
+    } else {
+        btnSiguiente.innerText = "Siguiente";
+        btnSiguiente.style.backgroundColor = "#1a73e8"; // Azul estándar
+    }
+}
+
+// 5. Función para Avanzar
+function siguientePaso() {
+    if (pasoActual < totalPasos) {
+        pasoActual++;
+        actualizarGuia();
+    } else {
+        alert("¡Felicidades! Ahora ya sabes cómo configurar tu Chromebook.");
+        // Reiniciar el programa automáticamente
+        pasoActual = 1;
+        actualizarGuia();
+    }
+}
+
+// 6. Función para Retroceder
+function atrasPaso() {
+    if (pasoActual > 1) {
+        pasoActual--;
+        actualizarGuia();
+    }
+}
+
+// Inicializar la guía al cargar la página
+actualizarGuia();
